@@ -40,24 +40,33 @@ def make_quiz(lecture: int) -> str:
     Args:
         lecture: 確認問題を作成する講義回（1始まりの整数）
     """
-    # 指定した回の用語を用語集から取得する
     glossary = load_glossary()
 
+    # クイズを作成できる講義回を取得する
+    available = sorted({
+        entry["lecture"] for entry in glossary
+    })
+
+    # 存在しない講義回への対応
+    if lecture not in available:
+        return json.dumps(
+            {
+                "question": None,
+                "answer": (
+                    f"第{lecture}回の用語が見つかりませんでした。"
+                    "利用可能な講義回から指定してください。"
+                ),
+                "available_lectures": available
+            },
+            ensure_ascii=False
+        )
+
+    # 指定された講義回の用語を取得
     terms = [
         entry
         for entry in glossary
         if entry["lecture"] == lecture
     ]
-
-    # 該当する用語がない場合
-    if not terms:
-        return json.dumps(
-            {
-                "question": None,
-                "answer": f"第{lecture}回の用語が見つかりませんでした。"
-            },
-            ensure_ascii=False
-        )
 
     # 用語をランダムに1つ選ぶ
     selected = random.choice(terms)
