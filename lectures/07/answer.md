@@ -78,6 +78,7 @@
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
 - どこまで進んだか：実装
+- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
 - やったこと：
 Terraformを用いて、Amazon Bedrockを利用したチャットアプリをAWS上にデプロイした。変更計画から作成されるリソースやLambdaの設定を確認し、認証機能、回答生成、未認証アクセスの拒否が正常に機能することを確認した。また、CloudWatch Logsからトークン数や実行時間を取得し、月額推論費用を試算した。
 実装課題では、terraform.tfvarsのmodel_idをNova LiteからNova Microに変更し、planで既存のLambdaの環境変数のみが更新されることを確認してから再デプロイした。同一の質問を用いて比較した結果、Lambdaの実行時間が約12.4%、合計トークン数が約9.3%、月額推論費用の試算額が約47.4%減少した。
@@ -139,6 +140,7 @@ Nova Microに変更したことで、Lambdaの実行時間は約12.4%、合計�
 terraform.tfvarsのmodel_idを元のus.amazon.nova-lite-v1:0に変更し、planで差分を確認した後、applyを実行した。
 Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
 terraform output -raw model_idにより、元のモデルに戻ったことを確認した。また、同じ質問を送信したところ正常に回答が生成され、LambdaのログからもNova Liteが使用されていることを確認できた。復元後の実行時間は3704.61 ms、入力トークン数は22、出力トークン数は199であった。
+- 戻し方と、戻した結果：
 
 ### 発展1 の記録
 
